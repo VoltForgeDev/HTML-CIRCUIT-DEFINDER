@@ -1,49 +1,54 @@
-body {
-      font-family: Arial, sans-serif;
-      background: conic-gradient(red, yellow, green, blue);
+/* Havalı Neon CSS */
 
-      color: white;
-      text-align: center;
-      padding: 30px;
-    }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    text-align: center;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
 html {
-  scroll-behavior:smooth
+    scroll-behavior: smooth;
 }
 
 p {
-  color:black
+    color: #fff;
+    text-shadow: 0 0 5px #08f7fe, 0 0 10px #ff004f;
 }
 
 button {
-  background-color: #1e90ff; /* Canlı mavi */
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  margin: 5px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 4px 6px rgba(30, 144, 255, 0.4);
+    background: linear-gradient(45deg, #00f0ff, #ff00ff);
+    border: none;
+    padding: 12px 25px;
+    margin: 8px;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff;
 }
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff;
+}
+
 
 span {
-    color:white
-}
-button:hover {
-  background-color: #0c66d1; /* Daha koyu mavi */
-  transform: scale(1.05);
+    color: #fff;
+    text-shadow: 0 0 5px #ff004f;
 }
 
-button:active {
-  background-color: #084c9f;
-  transform: scale(0.98);
-}
-
-mg {
-    object-fit: contain;
-}
 
 a {
     text-decoration: none;
@@ -51,11 +56,16 @@ a {
     transition: 0.2s;
 }
 
+a:hover {
+    color: #08f7fe;
+    text-shadow: 0 0 8px #08f7fe;
+}
+
 ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    color: black
+    color: #fff;
 }
 
 .header {
@@ -72,12 +82,15 @@ ul {
     gap: 20px;
 }
 
-
 .main__title {
     font-size: 40px;
     text-align: center;
     margin-bottom: 70px;
+    color: #fff;
+    text-shadow: 0 0 10px #ff004f, 0 0 20px #08f7fe;
 }
+
+/* Neon Kartlar */
 
 .cards-list {
     display: flex;
@@ -92,11 +105,16 @@ ul {
 .card {
     width: 350px;
     height: 500px;
-    transition: 0.2s;
-    background: rgba(30, 41, 59, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 41, 59, 0.6);
     border-radius: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px rgba(14, 165, 233, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
 
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 20px #0ee5e9, 0 0 40px #ff00ff, 0 0 60px #08f7fe;
 }
 
 .card__link {
@@ -108,28 +126,24 @@ ul {
 }
 
 .card__text {
-    border-top: 1px solid rgba(14, 165, 233, 1);
+    border-top: 1px solid #0ee5e9;
     width: inherit;
     display: flex;
     padding: 50px 0 20px;
     flex-direction: column;
     gap: 20px;
     align-items: center;
+    color: #fff;
+    text-shadow: 0 0 5px #0ee5e9, 0 0 10px #ff00ff;
 }
 
-.card__title {
-    padding: 0 20px;
-    text-align: center;
-}
+.card__title,
 .card__subtitle {
     padding: 0 20px;
     text-align: center;
 
 }
 
-.card__img {
-    padding: 30px;
-}
 
 .creat__link {
     display: block;
@@ -138,11 +152,12 @@ ul {
     background: url(../img/plus.svg) no-repeat;
     background-size: 200px 200px;
     background-position: center;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.card--creat:hover,
-.card:hover {
-    box-shadow: 0px 4px 10px rgba(14, 165, 233, 1);
+.creat__link:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 20px #08f7fe);
 }
 
 .creat-form {
@@ -161,10 +176,19 @@ ul {
     gap: 30px;
     flex-direction: column;
     align-items: center;
-    background: rgba(30, 41, 59, 0.4);
+    background: rgba(30, 41, 59, 0.6);
     border-radius: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px #0ee5e9, 0 0 20px #ff00ff;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.form__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #08f7fe, 0 0 40px #ff00ff;
+}
+
+/* Neon Form ve Ana İçerik */
 
 .form__inputs {
     display: flex;
@@ -176,49 +200,48 @@ ul {
 
 .form__inputs label {
     width: 80%;
+    color: #08f7fe;
+    text-shadow: 0 0 5px #08f7fe, 0 0 10px #ff004f;
 }
 
-.form__input {
-    background: #0F172A;
+.form__input, .form__text {
+    background: rgba(15, 23, 42, 0.8);
     border-radius: 10px;
     padding: 10px;
-    height: 30px;
-    color: #F8FAFC;
+    height: 35px;
+    color: #fff;
     font: inherit;
     border: none;
     width: 94%;
+    box-shadow: 0 0 5px #08f7fe, 0 0 10px #ff00ff;
+    transition: 0.3s ease;
 }
 
-.form__card label {
-    width: 80%;
-}
-
-.form__text {
-    background: #0F172A;
-    border-radius: 10px;
-    padding: 10px;
-    color: #F8FAFC;
-    font: inherit;
-    border: none;
-    width: 94%;
+.form__input:focus, .form__text:focus {
+    outline: none;
+    box-shadow: 0 0 15px #08f7fe, 0 0 25px #ff004f;
+    transform: scale(1.02);
 }
 
 .form__button {
-    border: 1px solid rgba(14, 165, 233, 1);
-    background: #0F172A;
+    border: 1px solid #0ee5e9;
+    background: rgba(15, 23, 42, 0.8);
     border-radius: 10px;
-    color: rgba(14, 165, 233, 1);
+    color: #0ee5e9;
     padding: 10px;
     font: inherit;
     width: 200px;
     height: 50px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #08f7fe, 0 0 20px #ff00ff;
 }
 
 .form__button:hover {
-    color: #F8FAFC;
-    background:  rgba(14, 165, 233, 1);
+    color: #fff;
+    background: #08f7fe;
+    box-shadow: 0 0 20px #08f7fe, 0 0 40px #ff00ff;
+    transform: scale(1.05);
 }
 
 .main {
@@ -226,18 +249,26 @@ ul {
 }
 
 .main__block {
-    background: rgba(30, 41, 59, 0.4);
+    background: rgba(30, 41, 59, 0.6);
     border-radius: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px #08f7fe, 0 0 20px #ff00ff;
     padding: 30px 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main__block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #08f7fe, 0 0 40px #ff004f;
 }
 
 .main__subtitle {
     text-align: center;
     margin-bottom: 50px;
+    color: #fff;
+    text-shadow: 0 0 8px #08f7fe, 0 0 15px #ff00ff;
 }
 
 .main__text {
@@ -245,27 +276,33 @@ ul {
     margin-bottom: 40px;
     white-space: pre-wrap;
     align-self: flex-start;
+    color: #fff;
+    text-shadow: 0 0 5px #08f7fe;
 }
 
 .main__link {
     display: block;
-    border: 1px solid rgba(14, 165, 233, 1);
-    background: #0F172A;
+    border: 1px solid #0ee5e9;
+    background: rgba(15, 23, 42, 0.8);
     border-radius: 10px;
-    color: rgba(14, 165, 233, 1);
+    color: #0ee5e9;
     padding: 15px 10px;
     font: inherit;
     width: 200px;
     text-align: center;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #08f7fe, 0 0 20px #ff00ff;
 }
 
 .main__link:hover {
-    color: #F8FAFC;
-    background:  rgba(14, 165, 233, 1);
+    color: #fff;
+    background: #08f7fe;
+    box-shadow: 0 0 20px #08f7fe, 0 0 40px #ff00ff;
+    transform: scale(1.05);
 }
 
+/* Neon Login ve Container */
 
 .main-login {
     display: flex;
@@ -280,97 +317,134 @@ ul {
     gap: 30px;
     flex-direction: column;
     align-items: center;
-    background: rgba(30, 41, 59, 0.4);
+    background: rgba(30, 41, 59, 0.8);
     border-radius: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 15px #08f7fe, 0 0 25px #ff00ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.login:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #08f7fe, 0 0 45px #ff00ff, 0 0 60px #ffba08;
+}
 
 .login label {
     width: 60%;
+    color: #08f7fe;
+    text-shadow: 0 0 5px #08f7fe, 0 0 10px #ff004f;
 }
-
 
 .reg__link {
     height: fit-content;
     text-align: center;
     padding: 15px 0px;
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
 }
 
 .error {
     font-size: 10px;
-    color: #fff;
+    color: #ff004f;
+    text-shadow: 0 0 5px #ff004f;
 }
 
 .login__link:hover {
-    color: rgba(14, 165, 233, 1);
+    color: #08f7fe;
+    text-shadow: 0 0 10px #08f7fe;
 }
 
 .logo {
     position: absolute;
     top: 10px;
     right: 10px;
-    z-index: 999; /* Diğer öğelerin üstünde dursun */
+    z-index: 999;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 20px #08f7fe);
 }
 
 .container {
-  max-width: 900px;
-  margin: 20px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+    max-width: 900px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
 
 .item {
-  display: flex;
-  align-items: center;
-  background: rgba(30, 41, 59, 0.6); /* hafif şeffaf koyu arka plan, senin temasına uygun */
-  border-radius: 10px;
-  padding: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  color: white; /* beyaz yazı */
+    display: flex;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 10px #08f7fe, 0 0 20px #ff00ff;
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.item__img {
-  width: 200px;
-  height: auto;
-  border-radius: 8px;
-  object-fit: contain;
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #08f7fe, 0 0 45px #ff00ff;
 }
+
+
+
+
+
 
 .item__text {
-  font-size: 16px;
-  margin-left: 20px;
-  color: white; /* yazı rengini beyaz yaptım, sen siyah demiştin ama tema koyu */
+    font-size: 16px;
+    margin-left: 20px;
+    color: #fff;
+    text-shadow: 0 0 5px #08f7fe;
 }
 
-/* Ters yön (resim sağ, yazı sol) */
+/* Ters yön */
 .reverse {
-  flex-direction: row-reverse;
+    flex-direction: row-reverse;
 }
 
 .reverse .item__text {
-  margin-left: 0;
-  margin-right: 20px;
+    margin-left: 0;
+    margin-right: 20px;
 }
 
-/* Responsive (telefonlarda alt alta) */
+/* Responsive */
 @media (max-width: 600px) {
-  .item, .reverse {
-    flex-direction: column;
-    text-align: center;
-  }
-  .item__text, .reverse .item__text {
-    margin: 10px 0 0 0 !important;
-  }
+    .item, .reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+    .item__text, .reverse .item__text {
+        margin: 10px 0 0 0 !important;
+    }
 }
 
+/* Chat alanı */
 #messages { 
-    border: 1px solid #ccc; height: 300px; overflow-y: scroll; padding: 5px; 
+    border: 1px solid #08f7fe; 
+    height: 300px; 
+    overflow-y: scroll; 
+    padding: 5px; 
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 10px #08f7fe;
 }
 
 #sendBtn {
     width: 15%; 
+    background: #08f7fe;
+    color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#sendBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #08f7fe, 0 0 40px #ff00ff;
 }
 
 #msg {
@@ -378,27 +452,37 @@ ul {
     max-width: 400px;
     padding: 12px;
     font-size: 14px;
-    border: 2px solid #ccc;
+    border: 2px solid #08f7fe;
     border-radius: 25px;
     outline: none;
     transition: all 0.3s ease;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    background: rgba(15,23,42,0.8);
+    color: #fff;
 }
 
 #msg:focus {
-    border-color: #00acc1;
-    box-shadow: 0 0 5px rgba(0, 172, 193, 0.5);
+    border-color: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
 }
 
+/* Devre resimleri */
 .devre-resim {
     display: block;
     max-width: 350px;
     margin: 15px auto;
     border-radius: 10px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    box-shadow: 0 0 15px #08f7fe, 0 0 25px #ff00ff;
     border: 2px solid #4af7ff;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
+.devre-resim:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 25px #08f7fe);
+}
+
+/* Figure */
 figure {
     text-align: center;
 }
@@ -417,6 +501,8 @@ ul {
 
 ul li {
     margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 0 0 5px #08f7fe;
 }
 
 /* Not kutusu */
@@ -427,6 +513,7 @@ ul li {
     margin-top: 15px;
     font-size: 0.95em;
     border-radius: 6px;
+    text-shadow: 0 0 3px #ffd700;
 }
 
 /* Geri linki */
@@ -434,14 +521,16 @@ ul li {
     display: inline-block;
     margin-top: 20px;
     padding: 8px 15px;
-    background: #4af7ff;
+    background: #08f7fe;
     color: #000;
     text-decoration: none;
     font-weight: bold;
     border-radius: 6px;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 .geri:hover {
-    background: #00d4d4;
+    background: #ff00ff;
+    color: #fff;
+    box-shadow: 0 0 15px #ff00ff, 0 0 30px #08f7fe;
 }
