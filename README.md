@@ -39,6 +39,9 @@
 8. pip install Flask-SocketIO
 
 **Normalde kodda şu anda VS Code nin Jinja kodlarını tanıyamadığı için HTML kodlarında bir hata var ama kod çalışıyor**
+
+## Fotoğraflar:
+**Arayüz**
 ![Açıklama](static/img/2025-08-19%20(9).png)
 
 ## License
