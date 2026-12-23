@@ -1,6 +1,6 @@
-## HTML ELEKTRONİK DEVRE TANIMLAMA SİTESİ:
+## HTML ELECTRONIC CIRCUIT IDENTIFICATION SITE:
 
-**Bu, size projelerininizi yaparken hangi devrenin ne olup olmadığını yada karıştırınca yapmanıza yardımcı olacak bir site**
+**This is a site designed to help you identify various electronic circuits while you are working on your projects, or to assist you if you happen to get them mixed up.**
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python)
 ![HTML](https://img.shields.io/badge/HTML5-e34c26?logo=html5&logoColor=white)
